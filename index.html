@@ -42,7 +42,16 @@
     </section>
   </main>
 
-  <footer id="status"></footer>
+  <!-- Shown if someone opens the app without the family link -->
+  <section id="no-family" class="card" hidden>
+    <h2>Ask for the family link</h2>
+    <p>This list is private to your family. Open the link someone in your family sent you, and it will remember you after that.</p>
+  </section>
+
+  <footer>
+    <p id="status"></p>
+    <button id="share" class="secondary" type="button" hidden>📤 Share with family</button>
+  </footer>
 
   <!-- Asks "who are you?" the first time someone opens the app -->
   <dialog id="name-dialog">

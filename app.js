@@ -1,6 +1,7 @@
 // The app itself: shows the list and reacts when you tap things.
 
 import { createStore } from './store.js';
+import { shareLink } from './family.js';
 
 // ---------- Find the bits of the page we need ----------
 const $ = (id) => document.getElementById(id);
@@ -135,11 +136,43 @@ $('clear-trolley').addEventListener('click', () => {
 // ---------- Start up ----------
 showName();
 const store = await createStore();
-status.textContent = store.mode === 'local'
-  ? 'Trial mode: this list is only saved on this device.'
-  : 'Shared with the family ✓';
-store.subscribe((latest) => { items = latest; render(); });
-if (!myName()) askName();
+
+if (store.mode === 'no-family') {
+  // No family link yet: hide the list and explain what to do.
+  form.hidden = true;
+  document.querySelector('main').hidden = true;
+  $('no-family').hidden = false;
+} else {
+  status.textContent = store.mode === 'local'
+    ? 'Trial mode: this list is only saved on this device.'
+    : 'Shared with the family ✓';
+  store.subscribe(
+    (latest) => { items = latest; render(); },
+    () => { status.textContent = '⚠️ Can’t reach the shared list right now. Check your internet.'; },
+  );
+  if (store.mode === 'shared') $('share').hidden = false;
+  if (!myName()) askName();
+}
+
+// ---------- Share the family link ----------
+// On phones this opens the normal share sheet (Messages, WhatsApp…);
+// on computers it copies the link instead.
+$('share').addEventListener('click', async () => {
+  const link = shareLink();
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'Family shopping list', text: 'Our shopping list — add anything we need:', url: link });
+    } else {
+      await navigator.clipboard.writeText(link);
+      status.textContent = 'Link copied ✓ Paste it to your family.';
+    }
+  } catch { /* they closed the share sheet; nothing to do */ }
+});
+
+// If saving ever fails (no internet, or the database refuses), say so.
+window.addEventListener('unhandledrejection', () => {
+  status.textContent = '⚠️ That change didn’t save. Check your internet and try again.';
+});
 
 // Refresh the "3 min ago" labels every minute.
 setInterval(render, 60000);

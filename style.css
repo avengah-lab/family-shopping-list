@@ -86,6 +86,10 @@ input[type="text"]:focus { outline: 2px solid var(--green); border-color: transp
 #clear-trolley { margin-top: 10px; width: 100%; }
 
 footer { margin-top: 32px; font-size: 13px; color: var(--muted); text-align: center; }
+footer p { margin: 0 0 10px; }
+footer button { font-size: 15px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 12px; margin-top: 16px; }
+.card h2 { text-transform: none; letter-spacing: 0; font-size: 18px; color: var(--text); }
 
 /* ---------- "Who are you?" box ---------- */
 dialog { border: 0; border-radius: 16px; padding: 20px; width: min(90vw, 360px); background: var(--card); color: var(--text); }

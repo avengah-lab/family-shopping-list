@@ -8,16 +8,19 @@
 //   remove(id)          - take an item off the list
 
 import * as config from './config.js';
+import { familyCode } from './family.js';
 
 export async function createStore() {
   if (config.firebase) {
+    const code = familyCode();
+    if (!code) return { mode: 'no-family' };
     const { firebaseStore } = await import('./firebase-store.js');
-    return firebaseStore(config.firebase);
+    return firebaseStore(config.firebase, code);
   }
   return localStore();
 }
 
-// Keeps the list in this browser only. Used until Firebase is set up.
+// Keeps the list in this browser only ("trial mode").
 function localStore() {
   const KEY = 'shopping-list-items';
   const listeners = [];
