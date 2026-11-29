@@ -2,6 +2,7 @@
 
 import { createStore } from './store.js';
 import { shareLink } from './family.js';
+import { pictureFor, colourFor } from './emoji.js';
 
 // ---------- Find the bits of the page we need ----------
 const $ = (id) => document.getElementById(id);
@@ -30,7 +31,17 @@ $('name-form').addEventListener('submit', () => {
 });
 $('who').addEventListener('click', askName);
 
-function showName() { $('who').textContent = myName() ? `👤 ${myName()}` : '👤 Set your name'; }
+function showName() {
+  $('who').textContent = myName() ? `✏️ ${myName()}` : '✏️ Your name';
+  $('hello').textContent = myName() ? `${greeting()}, ${myName()}! 👋` : `${greeting()}! 👋`;
+}
+
+function greeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+}
 
 // ---------- Draw the list on the screen ----------
 function render() {
@@ -40,10 +51,19 @@ function render() {
   needList.replaceChildren(...need.map(row));
   gotList.replaceChildren(...got.map(row));
 
-  $('need-count').textContent = need.length ? `(${need.length})` : '';
-  $('got-count').textContent = got.length ? `(${got.length})` : '';
+  $('need-count').textContent = need.length;
+  $('got-count').textContent = got.length;
+  $('need-count').hidden = need.length === 0;
   $('need-empty').hidden = need.length > 0;
   $('trolley-section').hidden = got.length === 0;
+
+  // The friendly line under the title.
+  let summary;
+  if (need.length === 0 && got.length > 0) summary = 'All done! Everything’s in the trolley 🎉';
+  else if (need.length === 0) summary = 'Nothing to buy right now ✨';
+  else if (need.length === 1) summary = 'Just 1 thing to grab';
+  else summary = `${need.length} things to grab`;
+  $('summary').textContent = summary;
 }
 
 // One line of the list. Uses textContent (never innerHTML) so whatever
@@ -51,6 +71,13 @@ function render() {
 function row(item) {
   const li = document.createElement('li');
   if (item.done) li.className = 'done';
+  // Each person's items get their own colour stripe.
+  if (item.addedBy) li.style.setProperty('--person', colourFor(item.addedBy));
+
+  const pic = document.createElement('div');
+  pic.className = 'pic';
+  pic.textContent = pictureFor(item.name);
+  pic.setAttribute('aria-hidden', 'true');
 
   const tick = document.createElement('button');
   tick.type = 'button';
@@ -74,7 +101,9 @@ function row(item) {
   if (item.addedBy) {
     const by = document.createElement('div');
     by.className = 'by';
-    by.textContent = `added by ${item.addedBy} · ${whenText(item.addedAt)}`;
+    const who = document.createElement('b');
+    who.textContent = item.addedBy;
+    by.append(who, ` · ${whenText(item.addedAt)}`);
     what.append(by);
   }
 
@@ -85,7 +114,7 @@ function row(item) {
   remove.setAttribute('aria-label', `Remove ${item.name}`);
   remove.addEventListener('click', () => store.remove(item.id));
 
-  li.append(tick, what, remove);
+  li.append(pic, what, tick, remove);
   return li;
 }
 

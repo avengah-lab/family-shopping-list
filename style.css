@@ -1,24 +1,29 @@
-/* ---------- Colours and basics ---------- */
+/* =========================================================
+   THE LOOK OF THE APP
+   Change the colours here and the whole app follows.
+   ========================================================= */
 :root {
-  --green: #2f7d4f;
-  --green-light: #e6f2ea;
-  --text: #1d2420;
-  --muted: #6b756f;
-  --line: #dde3df;
-  --bg: #f7f9f8;
+  --sunny: #ffd166;        /* yellow */
+  --coral: #ff7a59;        /* orange-pink */
+  --berry: #ef476f;        /* pink */
+  --mint: #06d6a0;         /* green for "got it" */
+  --mint-dark: #04a57b;
+  --ink: #2b2d42;          /* main text */
+  --muted: #7a7f99;        /* small grey text */
+  --bg: #fff8ef;           /* warm cream page */
   --card: #ffffff;
-  --danger: #b3372f;
+  --line: #f1e6d8;
+  --shadow: 0 6px 20px rgb(239 71 111 / .10), 0 2px 6px rgb(43 45 66 / .06);
+  --radius: 20px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --green: #5cbf86;
-    --green-light: #1d3327;
-    --text: #e8eeea;
-    --muted: #9aa6a0;
-    --line: #2e3833;
-    --bg: #121714;
-    --card: #1a201c;
-    --danger: #ef7d74;
+    --ink: #f4f1ff;
+    --muted: #a8a6c4;
+    --bg: #1b1a2e;
+    --card: #26243f;
+    --line: #34315a;
+    --shadow: 0 6px 20px rgb(0 0 0 / .35);
   }
 }
 
@@ -27,74 +32,172 @@
 body {
   margin: 0 auto;
   max-width: 560px;
-  padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
-  font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: var(--text);
+  min-height: 100vh;
+  padding: 0 0 max(28px, env(safe-area-inset-bottom));
+  /* "ui-rounded" gives the soft, friendly Apple font on iPhones and Macs */
+  font: 17px/1.4 ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
   background: var(--bg);
 }
 
-/* ---------- Top bar ---------- */
-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-h1 { font-size: 26px; margin: 8px 0 16px; }
-h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 24px 0 8px; }
-.count { color: var(--green); }
-
-/* ---------- Buttons and boxes ---------- */
 button, input { font: inherit; color: inherit; }
-button {
-  border: 0; border-radius: 10px; padding: 12px 16px; cursor: pointer;
-  background: var(--green); color: #fff; font-weight: 600;
-}
-button.secondary { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: 500; }
-.chip { padding: 6px 12px; border-radius: 999px; background: var(--green-light); color: var(--green); font-size: 14px; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
-input[type="text"] {
-  min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+/* =========================================================
+   THE BANNER
+   ========================================================= */
+.hero {
+  position: relative;
+  padding: max(18px, env(safe-area-inset-top)) 18px 22px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 10%, rgb(255 255 255 / .28) 0 60px, transparent 61px),
+    radial-gradient(circle at 8% 95%, rgb(255 255 255 / .18) 0 40px, transparent 41px),
+    linear-gradient(135deg, var(--sunny) 0%, var(--coral) 50%, var(--berry) 100%);
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 10px 30px rgb(239 71 111 / .25);
 }
-input[type="text"]:focus { outline: 2px solid var(--green); border-color: transparent; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hello { font-weight: 700; opacity: .95; }
+.hero h1 { font-size: 32px; line-height: 1.1; margin: 14px 0 4px; letter-spacing: -.01em; text-shadow: 0 2px 8px rgb(0 0 0 / .12); }
+.summary { margin: 0 0 18px; font-weight: 600; opacity: .95; }
 
-/* ---------- Add form ---------- */
-#add-form { display: flex; gap: 8px; }
+.chip {
+  border: 0; border-radius: 999px; padding: 7px 14px;
+  background: rgb(255 255 255 / .25); color: #fff; font-size: 15px; font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+/* The add box: one white pill with a round + button */
+#add-form {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--card); border-radius: 999px; padding: 6px;
+  box-shadow: 0 8px 24px rgb(43 45 66 / .18);
+}
+#add-form input {
+  min-width: 0; border: 0; background: transparent; padding: 12px 6px 12px 16px; color: var(--ink);
+}
+#add-form input:focus { outline: none; }
 #item-name { flex: 1; }
-#item-qty { flex: none; width: 4.5em; }
-.note { margin: 8px 2px 0; font-size: 14px; color: var(--muted); }
-
-/* ---------- The lists ---------- */
-.list { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.list:empty { display: none; }
-.list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-top: 1px solid var(--line); }
-.list li:first-child { border-top: 0; }
-
-/* Big round tick box, easy to tap with one hand in the shop */
-.tick {
-  flex: none; width: 30px; height: 30px; padding: 0; border-radius: 50%;
-  border: 2px solid var(--green); background: transparent;
+#item-qty { flex: none; width: 4.2em; border-left: 2px solid var(--line) !important; padding-left: 12px; }
+#add-form button {
+  flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--berry)); color: #fff;
+  font-size: 28px; font-weight: 700; line-height: 1;
+  box-shadow: 0 4px 12px rgb(239 71 111 / .4);
+  transition: transform .15s;
 }
-.done .tick { background: var(--green); }
-.done .tick::after { content: "✓"; color: #fff; font-weight: 700; }
+#add-form button:active { transform: scale(.9); }
+.note { margin: 10px 8px 0; font-weight: 600; }
+
+/* =========================================================
+   THE LISTS
+   ========================================================= */
+main, #no-family, footer { padding: 0 16px; }
+
+h2 { display: flex; align-items: center; gap: 8px; font-size: 18px; margin: 26px 4px 12px; }
+.count {
+  min-width: 26px; padding: 1px 8px; border-radius: 999px; text-align: center;
+  background: var(--coral); color: #fff; font-size: 14px;
+}
+#got-count { background: var(--mint); }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.need { background: var(--coral); }
+.dot.got { background: var(--mint); }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.list:empty { display: none; }
+
+.list li {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 10px 12px 12px;
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  border-left: 6px solid var(--person, var(--coral));
+  animation: pop-in .25s ease-out;
+}
+@keyframes pop-in { from { transform: scale(.96); opacity: 0; } }
+
+/* The picture bubble on the left */
+.pic {
+  flex: none; width: 46px; height: 46px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 26px;
+  background: color-mix(in srgb, var(--person, var(--coral)) 16%, transparent);
+}
 
 .what { flex: 1; min-width: 0; }
-.what .name { font-weight: 600; overflow-wrap: anywhere; }
-.what .qty { color: var(--green); font-weight: 600; margin-left: 6px; }
-.what .by { font-size: 13px; color: var(--muted); }
-.done .name { text-decoration: line-through; color: var(--muted); }
+.what .name { font-weight: 700; font-size: 18px; overflow-wrap: anywhere; }
+.what .qty {
+  display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px;
+  background: var(--sunny); color: #5a4300; font-size: 14px; font-weight: 700; vertical-align: 2px;
+}
+.what .by { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.what .by b { color: var(--person, var(--coral)); }
 
-.remove { flex: none; background: transparent; color: var(--muted); padding: 6px 10px; font-size: 20px; line-height: 1; }
-.remove:hover { color: var(--danger); }
+/* Big round tick button on the right, easy to hit with a thumb in the shop */
+.tick {
+  flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 3px solid var(--mint); background: transparent;
+  display: grid; place-items: center; color: transparent; font-size: 20px; font-weight: 900;
+  transition: transform .15s, background .15s;
+}
+.tick:active { transform: scale(.85); }
+.tick::after { content: "✓"; }
+.tick:hover { color: var(--mint); }
 
-.empty { color: var(--muted); margin: 4px 2px; }
-#clear-trolley { margin-top: 10px; width: 100%; }
+.remove { flex: none; border: 0; background: transparent; color: var(--muted); padding: 6px; font-size: 22px; line-height: 1; opacity: .6; }
+.remove:hover { opacity: 1; color: var(--berry); }
 
-footer { margin-top: 32px; font-size: 13px; color: var(--muted); text-align: center; }
-footer p { margin: 0 0 10px; }
-footer button { font-size: 15px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 12px; margin-top: 16px; }
-.card h2 { text-transform: none; letter-spacing: 0; font-size: 18px; color: var(--text); }
+/* Ticked items: soft green and crossed out */
+.done { background: color-mix(in srgb, var(--mint) 10%, var(--card)) !important; border-left-color: var(--mint) !important; box-shadow: none !important; }
+.done .tick { background: var(--mint); color: #fff; animation: tick-pop .3s ease-out; }
+.done .name { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--muted); }
+.done .pic { filter: grayscale(.6); opacity: .7; }
+@keyframes tick-pop { 50% { transform: scale(1.25); } }
 
-/* ---------- "Who are you?" box ---------- */
-dialog { border: 0; border-radius: 16px; padding: 20px; width: min(90vw, 360px); background: var(--card); color: var(--text); }
-dialog::backdrop { background: rgb(0 0 0 / .4); }
-dialog h2 { text-transform: none; letter-spacing: 0; font-size: 20px; color: var(--text); margin: 0 0 4px; }
-dialog p { margin: 0 0 12px; color: var(--muted); }
-dialog input { width: 100%; margin-bottom: 12px; }
-dialog button { width: 100%; }
+/* "Nothing to buy" message */
+.empty { text-align: center; padding: 26px 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.empty p { margin: 6px 0 0; color: var(--muted); }
+.empty strong { color: var(--ink); font-size: 18px; }
+.empty-pic { font-size: 54px; line-height: 1; animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+
+/* Buttons under the lists */
+button.secondary {
+  margin-top: 14px; width: 100%; padding: 14px; border: 2px dashed var(--mint); border-radius: var(--radius);
+  background: transparent; color: var(--mint-dark); font-weight: 700;
+}
+@media (prefers-color-scheme: dark) { button.secondary { color: var(--mint); } }
+
+footer { margin-top: 30px; text-align: center; font-size: 14px; color: var(--muted); }
+footer p { margin: 12px 0 0; }
+.share {
+  border: 0; border-radius: 999px; padding: 14px 26px; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #7b61ff, #1fa2ff); box-shadow: 0 6px 18px rgb(123 97 255 / .35);
+}
+
+.card { margin: 24px 16px 0; padding: 24px 20px; text-align: center; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card h2 { justify-content: center; margin: 12px 0 6px; }
+.card p { margin: 0; color: var(--muted); }
+
+/* =========================================================
+   "WHO ARE YOU?" POP-UP
+   ========================================================= */
+dialog {
+  border: 0; border-radius: 28px; padding: 26px 22px 22px; width: min(90vw, 360px); text-align: center;
+  background: var(--card); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / .3);
+}
+dialog::backdrop { background: rgb(43 45 66 / .45); backdrop-filter: blur(4px); }
+dialog h2 { justify-content: center; font-size: 22px; margin: 10px 0 4px; }
+dialog p { margin: 0 0 16px; color: var(--muted); }
+dialog input {
+  width: 100%; margin-bottom: 14px; padding: 14px 16px; border: 2px solid var(--line); border-radius: 16px;
+  background: var(--bg); text-align: center; font-size: 18px;
+}
+dialog input:focus { outline: none; border-color: var(--coral); }
+dialog button {
+  width: 100%; border: 0; border-radius: 16px; padding: 14px; font-weight: 800; font-size: 18px; color: #fff;
+  background: linear-gradient(135deg, var(--coral), var(--berry));
+}
+
+/* Respect people who turn off motion in their phone settings */
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
