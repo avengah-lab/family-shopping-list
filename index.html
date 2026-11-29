@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Family Shopping List</title>
+  <meta name="theme-color" content="#2f7d4f">
+  <!-- Lets phones save it to the home screen like an app -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Shopping">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛒 Shopping list</h1>
+    <button id="who" class="chip" type="button" title="Change your name"></button>
+  </header>
+
+  <!-- Where you type new things to buy -->
+  <form id="add-form" autocomplete="off">
+    <input id="item-name" type="text" placeholder="Add an item…" maxlength="60" required>
+    <input id="item-qty" type="text" placeholder="Qty" maxlength="20">
+    <button type="submit">Add</button>
+  </form>
+  <p id="add-note" class="note" hidden></p>
+
+  <main>
+    <!-- Things still to buy -->
+    <section>
+      <h2>Need <span id="need-count" class="count"></span></h2>
+      <ul id="need-list" class="list"></ul>
+      <p id="need-empty" class="empty">Nothing on the list yet. Add something above!</p>
+    </section>
+
+    <!-- Things ticked off at the supermarket -->
+    <section id="trolley-section" hidden>
+      <h2>In the trolley <span id="got-count" class="count"></span></h2>
+      <ul id="got-list" class="list"></ul>
+      <button id="clear-trolley" class="secondary" type="button">Clear trolley</button>
+    </section>
+  </main>
+
+  <footer id="status"></footer>
+
+  <!-- Asks "who are you?" the first time someone opens the app -->
+  <dialog id="name-dialog">
+    <form method="dialog" id="name-form">
+      <h2>Who's using this phone?</h2>
+      <p>Your name shows next to the things you add.</p>
+      <input id="name-input" type="text" maxlength="30" placeholder="e.g. Dad" required>
+      <button type="submit">Save</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
