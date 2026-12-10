@@ -108,13 +108,13 @@ h2 { display: flex; align-items: center; gap: 8px; font-size: 18px; margin: 26px
 .dot.need { background: var(--coral); }
 .dot.got { background: var(--mint); }
 
-.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .list:empty { display: none; }
 
 .list li {
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 10px 12px 12px;
-  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 6px 6px 8px;
+  background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
   border-left: 6px solid var(--person, var(--coral));
   animation: pop-in .25s ease-out;
 }
@@ -122,32 +122,32 @@ h2 { display: flex; align-items: center; gap: 8px; font-size: 18px; margin: 26px
 
 /* The picture bubble on the left */
 .pic {
-  flex: none; width: 46px; height: 46px; border-radius: 14px;
-  display: grid; place-items: center; font-size: 26px;
+  flex: none; width: 36px; height: 36px; border-radius: 11px;
+  display: grid; place-items: center; font-size: 20px;
   background: color-mix(in srgb, var(--person, var(--coral)) 16%, transparent);
 }
 
-.what { flex: 1; min-width: 0; }
-.what .name { font-weight: 700; font-size: 18px; overflow-wrap: anywhere; }
+.what { flex: 1; min-width: 0; line-height: 1.25; }
+.what .name { font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
 .what .qty {
   display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px;
   background: var(--sunny); color: #5a4300; font-size: 14px; font-weight: 700; vertical-align: 2px;
 }
-.what .by { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.what .by { font-size: 12px; color: var(--muted); margin-top: 1px; }
 .what .by b { color: var(--person, var(--coral)); }
 
 /* Big round tick button on the right, easy to hit with a thumb in the shop */
 .tick {
-  flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  flex: none; width: 36px; height: 36px; padding: 0; border-radius: 50%;
   border: 3px solid var(--mint); background: transparent;
-  display: grid; place-items: center; color: transparent; font-size: 20px; font-weight: 900;
+  display: grid; place-items: center; color: transparent; font-size: 18px; font-weight: 900;
   transition: transform .15s, background .15s;
 }
 .tick:active { transform: scale(.85); }
 .tick::after { content: "✓"; }
 .tick:hover { color: var(--mint); }
 
-.remove { flex: none; border: 0; background: transparent; color: var(--muted); padding: 6px; font-size: 22px; line-height: 1; opacity: .6; }
+.remove { flex: none; border: 0; background: transparent; color: var(--muted); padding: 4px 6px; font-size: 22px; line-height: 1; opacity: .6; }
 .remove:hover { opacity: 1; color: var(--berry); }
 
 /* Ticked items: soft green and crossed out */
