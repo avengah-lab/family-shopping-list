@@ -29,6 +29,9 @@
 
 * { box-sizing: border-box; }
 
+/* Anything the app hides stays hidden, even if a style below gives it a layout */
+[hidden] { display: none !important; }
+
 body {
   margin: 0 auto;
   max-width: 560px;
