@@ -10,7 +10,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Shopping">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+  <!-- iPhones need a PNG picture for the home screen icon -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,6 +35,31 @@
   </header>
 
   <main>
+    <!-- How to put the app on your home screen (hidden once it's there) -->
+    <section id="install" class="install" hidden>
+      <button id="install-close" class="close" type="button" aria-label="Hide these steps">×</button>
+      <div class="install-pic">📲</div>
+      <h2>Put the list on your home screen</h2>
+      <p class="install-intro">Then it opens like an app, one tap away.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-os="iphone">🍎 iPhone</button>
+        <button type="button" role="tab" data-os="android">🤖 Android</button>
+      </div>
+      <ol data-os="iphone">
+        <li>Open this page in <b>Safari</b>.</li>
+        <li>Tap the <b>Share</b> button <span class="key">⬆︎</span>. On newer iPhones, tap <span class="key">•••</span> first, then <b>Share</b>.</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b>. The 🛒 icon appears on your home screen.</li>
+      </ol>
+      <ol data-os="android" hidden>
+        <li>Open this page in <b>Chrome</b>.</li>
+        <li>Tap the menu <span class="key">⋮</span> at the top right.</li>
+        <li>Tap <b>Add to home screen</b> (or <b>Install app</b>).</li>
+        <li>Tap <b>Add</b> or <b>Install</b>. The 🛒 icon appears on your home screen.</li>
+      </ol>
+      <button id="install-done" class="secondary" type="button">👍 Got it</button>
+    </section>
+
     <!-- Things still to buy -->
     <section>
       <h2><span class="dot need"></span>To buy <span id="need-count" class="count"></span></h2>
@@ -60,6 +87,7 @@
 
   <footer>
     <button id="share" class="share" type="button" hidden>💌 Invite family</button>
+    <p><button id="install-help" class="text-button" type="button" hidden>📲 How to add it to your home screen</button></p>
     <p id="status"></p>
   </footer>
 

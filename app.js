@@ -181,7 +181,40 @@ if (store.mode === 'no-family') {
   );
   if (store.mode === 'shared') $('share').hidden = false;
   if (!myName()) askName();
+  offerInstall();
 }
+
+// ---------- "Put it on your home screen" steps ----------
+// Shown once until someone taps "Got it", and never once the app has
+// been opened from the home screen. The link at the bottom brings it back.
+function offerInstall() {
+  const onHomeScreen = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (onHomeScreen) return;
+  $('install-help').hidden = false;
+  if (!localStorage.getItem('shopping-list-install-seen')) $('install').hidden = false;
+}
+
+function showSteps(os) {
+  document.querySelectorAll('#install [data-os]').forEach((el) => {
+    if (el.tagName === 'OL') el.hidden = el.dataset.os !== os;
+    else el.setAttribute('aria-selected', el.dataset.os === os);
+  });
+}
+// Start on the right tab for this phone.
+showSteps(/Android/i.test(navigator.userAgent) ? 'android' : 'iphone');
+document.querySelectorAll('#install [role=tab]').forEach((tab) =>
+  tab.addEventListener('click', () => showSteps(tab.dataset.os)));
+
+function hideSteps() {
+  $('install').hidden = true;
+  localStorage.setItem('shopping-list-install-seen', '1');
+}
+$('install-close').addEventListener('click', hideSteps);
+$('install-done').addEventListener('click', hideSteps);
+$('install-help').addEventListener('click', () => {
+  $('install').hidden = false;
+  $('install').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
 
 // ---------- Share the family link ----------
 // On phones this opens the normal share sheet (Messages, WhatsApp…);

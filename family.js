@@ -6,7 +6,9 @@
 // saved in this project's files, so it stays out of GitHub.
 //
 // The first time someone opens the link, the code is remembered on their
-// phone, and the address bar is tidied so it doesn't show the code.
+// phone. The code also stays in the address bar, because an iPhone's
+// "Add to Home Screen" saves the address as it is, and the home screen app
+// doesn't share Safari's memory: without the code it wouldn't find the list.
 
 const KEY = 'shopping-list-family';
 const MIN_LENGTH = 24; // must match the security rules in Firebase
@@ -15,9 +17,12 @@ export function familyCode() {
   const fromLink = new URLSearchParams(location.hash.slice(1)).get('family');
   if (fromLink && fromLink.length >= MIN_LENGTH && /^[A-Za-z0-9_-]+$/.test(fromLink)) {
     localStorage.setItem(KEY, fromLink);
-    history.replaceState(null, '', location.pathname + location.search);
   }
-  return localStorage.getItem(KEY) || '';
+  const code = localStorage.getItem(KEY) || '';
+  if (code && location.hash !== `#family=${code}`) {
+    history.replaceState(null, '', `${location.pathname}${location.search}#family=${code}`);
+  }
+  return code;
 }
 
 export function shareLink() {

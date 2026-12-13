@@ -178,6 +178,41 @@ footer p { margin: 12px 0 0; }
   background: linear-gradient(135deg, #7b61ff, #1fa2ff); box-shadow: 0 6px 18px rgb(123 97 255 / .35);
 }
 
+/* =========================================================
+   "PUT IT ON YOUR HOME SCREEN" STEPS
+   ========================================================= */
+.install {
+  position: relative; margin-top: 20px; padding: 20px 18px 18px;
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  border: 2px solid color-mix(in srgb, #7b61ff 35%, transparent);
+}
+.install-pic { font-size: 40px; line-height: 1; text-align: center; }
+.install h2 { justify-content: center; margin: 8px 0 2px; font-size: 20px; }
+.install-intro { margin: 0 0 14px; text-align: center; color: var(--muted); }
+.install .close {
+  position: absolute; top: 8px; right: 8px; border: 0; background: transparent;
+  color: var(--muted); font-size: 24px; line-height: 1; padding: 6px 10px;
+}
+.tabs { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--bg); }
+.tabs button {
+  flex: 1; border: 0; border-radius: 999px; padding: 9px; background: transparent;
+  font-weight: 700; color: var(--muted);
+}
+.tabs button[aria-selected="true"] {
+  background: linear-gradient(135deg, #7b61ff, #1fa2ff); color: #fff;
+  box-shadow: 0 4px 12px rgb(123 97 255 / .3);
+}
+.install ol { margin: 14px 0 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.install li { padding-left: 4px; }
+.install li::marker { font-weight: 800; color: #7b61ff; }
+.key {
+  display: inline-block; min-width: 1.6em; padding: 0 6px; border-radius: 6px; text-align: center;
+  background: var(--bg); border: 1px solid var(--line); font-weight: 700;
+}
+.install button.secondary { border-color: #7b61ff; color: #7b61ff; }
+
+.text-button { border: 0; background: transparent; color: var(--muted); text-decoration: underline; font-size: 14px; }
+
 .card { margin: 24px 16px 0; padding: 24px 20px; text-align: center; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
 .card h2 { justify-content: center; margin: 12px 0 6px; }
 .card p { margin: 0; color: var(--muted); }
