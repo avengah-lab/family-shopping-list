@@ -210,6 +210,12 @@ footer p { margin: 12px 0 0; }
   background: var(--bg); border: 1px solid var(--line); font-weight: 700;
 }
 .install button.secondary { border-color: #7b61ff; color: #7b61ff; }
+#install-now-step { list-style: none; margin-left: -1.4em; padding-left: 0; text-align: center; color: var(--muted); }
+.install-now {
+  display: block; width: 100%; margin-bottom: 6px; padding: 13px; border: 0; border-radius: var(--radius);
+  font-weight: 800; color: #fff; background: linear-gradient(135deg, #7b61ff, #1fa2ff);
+  box-shadow: 0 6px 18px rgb(123 97 255 / .35);
+}
 
 .text-button { border: 0; background: transparent; color: var(--muted); text-decoration: underline; font-size: 14px; }
 

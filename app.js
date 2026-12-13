@@ -211,6 +211,25 @@ function hideSteps() {
 }
 $('install-close').addEventListener('click', hideSteps);
 $('install-done').addEventListener('click', hideSteps);
+// When Chrome says the app can be installed, offer a one-tap button.
+// (index.html catches Chrome's offer in window.installPrompt.)
+function showInstallButton() { $('install-now-step').hidden = !window.installPrompt; }
+showInstallButton();
+window.addEventListener('install-ready', showInstallButton);
+$('install-now').addEventListener('click', async () => {
+  if (!window.installPrompt) return;
+  const offer = window.installPrompt;
+  window.installPrompt = null; // Chrome lets each offer be used once
+  showInstallButton();
+  offer.prompt();
+  const { outcome } = await offer.userChoice;
+  if (outcome === 'accepted') hideSteps();
+});
+window.addEventListener('appinstalled', () => {
+  window.installPrompt = null;
+  $('install-now-step').hidden = true;
+  hideSteps();
+});
 $('install-help').addEventListener('click', () => {
   $('install').hidden = false;
   $('install').scrollIntoView({ behavior: 'smooth', block: 'center' });
