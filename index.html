@@ -106,7 +106,10 @@
   </section>
 
   <footer>
-    <button id="share" class="share" type="button" hidden>💌 Invite family</button>
+    <div class="invite">
+      <button id="share" class="share" type="button" hidden>💌 Invite family</button>
+      <button id="show-qr" class="share qr-button" type="button" hidden>📷 QR code</button>
+    </div>
     <p><button id="install-help" class="text-button" type="button" hidden>📲 How to add it to your home screen</button></p>
     <p id="status"></p>
   </footer>
@@ -119,6 +122,16 @@
       <p>Your name shows next to the things you add.</p>
       <input id="name-input" type="text" maxlength="30" placeholder="e.g. Dad" required>
       <button type="submit">Let's go!</button>
+    </form>
+  </dialog>
+
+  <!-- A QR code of the family link, for someone to scan with their camera -->
+  <dialog id="qr-dialog">
+    <form method="dialog">
+      <h2>Scan to join the list</h2>
+      <p>On the other phone, open the camera, point it at this code, then tap the link that pops up.</p>
+      <canvas id="qr-canvas" class="qr" width="240" height="240" role="img" aria-label="QR code of the family link"></canvas>
+      <button type="submit">Done</button>
     </form>
   </dialog>
 

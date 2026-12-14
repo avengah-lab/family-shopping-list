@@ -179,7 +179,7 @@ if (store.mode === 'no-family') {
     (latest) => { items = latest; render(); },
     () => { status.textContent = '⚠️ Can’t reach the shared list right now. Check your internet.'; },
   );
-  if (store.mode === 'shared') $('share').hidden = false;
+  if (store.mode === 'shared') { $('share').hidden = false; $('show-qr').hidden = false; }
   if (!myName()) askName();
   offerInstall();
 }
@@ -249,6 +249,42 @@ $('share').addEventListener('click', async () => {
     }
   } catch { /* they closed the share sheet; nothing to do */ }
 });
+
+// ---------- QR code of the family link ----------
+// The code is drawn on this phone; the link is never sent anywhere to make it.
+$('show-qr').addEventListener('click', async () => {
+  try {
+    const { default: qrcode } = await import('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm');
+    const qr = qrcode(0, 'M'); // 0 = pick the size automatically
+    qr.addData(shareLink());
+    qr.make();
+    drawQr(qr, $('qr-canvas'));
+    $('qr-dialog').showModal();
+  } catch {
+    status.textContent = '⚠️ Couldn’t make the QR code. Check your internet, or use Invite family instead.';
+  }
+});
+
+function drawQr(qr, canvas) {
+  const modules = qr.getModuleCount();
+  const quiet = 4; // the white border scanners need
+  const size = 240 * (window.devicePixelRatio || 1);
+  const cell = size / (modules + quiet * 2);
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = '#2b2d42';
+  for (let r = 0; r < modules; r++) {
+    for (let c = 0; c < modules; c++) {
+      if (qr.isDark(r, c)) {
+        // Round to whole pixels so there are no faint lines between squares.
+        const x = Math.round((c + quiet) * cell), y = Math.round((r + quiet) * cell);
+        ctx.fillRect(x, y, Math.round((c + quiet + 1) * cell) - x, Math.round((r + quiet + 1) * cell) - y);
+      }
+    }
+  }
+}
 
 // If saving ever fails (no internet, or the database refuses), say so.
 window.addEventListener('unhandledrejection', () => {
