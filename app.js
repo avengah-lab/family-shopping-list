@@ -291,5 +291,29 @@ window.addEventListener('unhandledrejection', () => {
   status.textContent = '⚠️ That change didn’t save. Check your internet and try again.';
 });
 
+// ---------- Keep the app up to date ----------
+// sw.js fetches the newest version whenever the app is opened.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// Phones often keep an app open in the background for days. When it comes
+// back to the front, check whether a newer version has gone live since it
+// was loaded, and if so reload, unless someone is in the middle of typing.
+async function liveVersion() {
+  try {
+    const res = await fetch('./', { method: 'HEAD', cache: 'no-store' });
+    return res.headers.get('last-modified') || res.headers.get('etag');
+  } catch { return null; } // no signal: try again next time
+}
+let loadedVersion = null;
+liveVersion().then((v) => { loadedVersion ??= v; });
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible') return;
+  const now = await liveVersion();
+  if (!now) return;
+  if (!loadedVersion) { loadedVersion = now; return; }
+  const busy = nameBox.value || qtyBox.value || document.querySelector('dialog[open]');
+  if (now !== loadedVersion && !busy) location.reload();
+});
+
 // Refresh the "3 min ago" labels every minute.
 setInterval(render, 60000);

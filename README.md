@@ -20,6 +20,9 @@ A bright, simple shopping list the whole family shares. When something runs out 
 | `firebase-store.js` | Saves and syncs the list through Firebase |
 | `family.js` | Handles the secret family code from the share link |
 | `config.js` | Firebase connection settings (public by design) |
+| `sw.js` | Fetches the newest version of the app each time it opens, and lets it open without signal |
+| `manifest.json` | Lets Android phones install the app |
+| `icon.svg`, `*.png` | The app's icon |
 
 ## Try it locally
 
