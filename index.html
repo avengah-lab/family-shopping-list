@@ -84,6 +84,7 @@
     <section>
       <h2><span class="dot need"></span>To buy <span id="need-count" class="count"></span></h2>
       <ul id="need-list" class="list"></ul>
+      <p id="edit-tip" class="tip" hidden>Spelt it wrong? Press and hold an item to change it.</p>
       <div id="need-empty" class="empty">
         <div class="empty-pic">🧺</div>
         <p><strong>The cupboards are full!</strong><br>When something runs out, add it above.</p>
@@ -122,6 +123,18 @@
       <p>Your name shows next to the things you add.</p>
       <input id="name-input" type="text" maxlength="30" placeholder="e.g. Dad" required>
       <button type="submit">Let's go!</button>
+    </form>
+  </dialog>
+
+  <!-- Fix a spelling or change the amount: opens when you press and hold an item -->
+  <dialog id="edit-dialog">
+    <form method="dialog" id="edit-form">
+      <div class="empty-pic" id="edit-pic">✏️</div>
+      <h2>Change this item</h2>
+      <input id="edit-name" type="text" maxlength="60" required aria-label="Item">
+      <input id="edit-qty" type="text" maxlength="20" placeholder="How many? (optional)" aria-label="How many">
+      <button type="submit" value="save">Save</button>
+      <button type="submit" value="cancel" class="secondary" formnovalidate>Cancel</button>
     </form>
   </dialog>
 

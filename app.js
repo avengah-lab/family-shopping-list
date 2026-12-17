@@ -55,6 +55,7 @@ function render() {
   $('got-count').textContent = got.length;
   $('need-count').hidden = need.length === 0;
   $('need-empty').hidden = need.length > 0;
+  $('edit-tip').hidden = need.length === 0;
   $('trolley-section').hidden = got.length === 0;
 
   // The friendly line under the title.
@@ -115,8 +116,50 @@ function row(item) {
   remove.addEventListener('click', () => store.remove(item.id));
 
   li.append(pic, what, tick, remove);
+  onHold(what, li, () => openEdit(item));
   return li;
 }
+
+// ---------- Press and hold an item to change it ----------
+// Holding for half a second opens the edit box. Moving your finger (to
+// scroll) cancels it. On a computer, double-click does the same.
+function onHold(el, li, action) {
+  let timer = null, startX = 0, startY = 0;
+  const stop = () => { clearTimeout(timer); timer = null; li.classList.remove('holding'); };
+  el.addEventListener('pointerdown', (e) => {
+    startX = e.clientX; startY = e.clientY;
+    li.classList.add('holding');
+    timer = setTimeout(() => { stop(); navigator.vibrate?.(15); action(); }, 500);
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (timer && Math.hypot(e.clientX - startX, e.clientY - startY) > 10) stop();
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => el.addEventListener(t, stop));
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+  el.addEventListener('dblclick', action);
+}
+
+let editing = null;
+function openEdit(item) {
+  editing = item.id;
+  $('edit-pic').textContent = pictureFor(item.name);
+  $('edit-name').value = item.name;
+  $('edit-qty').value = item.qty || '';
+  $('edit-dialog').returnValue = '';
+  $('edit-dialog').showModal();
+  $('edit-name').focus();
+}
+$('edit-name').addEventListener('input', () => {
+  $('edit-pic').textContent = pictureFor($('edit-name').value);
+});
+$('edit-dialog').addEventListener('close', () => {
+  const item = items.find((i) => i.id === editing);
+  editing = null;
+  if ($('edit-dialog').returnValue !== 'save' || !item) return;
+  const name = $('edit-name').value.trim();
+  const qty = $('edit-qty').value.trim();
+  if (name && (name !== item.name || qty !== (item.qty || ''))) store.update(item.id, { name, qty });
+});
 
 // "just now", "3 hours ago", "Tue"...
 function whenText(time) {
